@@ -36,7 +36,7 @@ const appConfig: AppContext = {
 
 // In-memory database
 const users: Map<string, User> = new Map();
-let nextId = 1;
+let nextId = 3;
 
 // Seed some initial data
 users.set('1', {
