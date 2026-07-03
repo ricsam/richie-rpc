@@ -5,7 +5,7 @@
  * with React using hooks for a chat application.
  */
 
-import { createWebSocketClient } from '@richie-rpc/client/websocket';
+import { createWebSocketClient } from '@richie-rpc/client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { chatContract } from './contract';
 
