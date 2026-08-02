@@ -58,6 +58,6 @@ jobs:
       - name: Update npm
         run: npm install -g npm@latest
       - run: npm -v
-      - run: npx changeset publish --access=public --registry=https://registry.npmjs.org/
+      - run: bun run scripts/publish.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
