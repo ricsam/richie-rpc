@@ -38,7 +38,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "echo 'No unit tests. Use test:e2e for Playwright tests.' && exit 0",
+    "test": "bun test packages/core/index.test.ts",
     "test:e2e": "cd packages/demo && bun run test:e2e",
     "demo": "bun run --cwd packages/demo start",
     "verify": "cd packages/demo && ./verify.sh"

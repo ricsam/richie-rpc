@@ -305,9 +305,13 @@ export function matchPath(pattern: string, path: string): Record<string, string>
   const params: Record<string, string> = {};
 
   // Extract regular params first
-  regular.forEach((name, index) => {
-    params[name] = match[index + 1] ?? '';
-  });
+  try {
+    regular.forEach((name, index) => {
+      params[name] = decodeURIComponent(match[index + 1] ?? '');
+    });
+  } catch {
+    return null;
+  }
 
   // Extract wildcard param if present (always last capture group)
   if (wildcard) {
@@ -327,7 +331,7 @@ export function interpolatePath(pattern: string, params: Record<string, string |
   for (const [key, value] of Object.entries(params)) {
     // Try replacing :param first, then *param
     if (result.includes(`:${key}`)) {
-      result = result.replace(`:${key}`, String(value));
+      result = result.replace(`:${key}`, encodeURIComponent(String(value)));
     } else if (result.includes(`*${key}`)) {
       result = result.replace(`*${key}`, String(value));
     }
